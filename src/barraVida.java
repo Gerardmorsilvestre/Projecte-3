@@ -1,5 +1,7 @@
 import java.time.chrono.AbstractChronology;
 
+import javax.print.attribute.standard.MediaSize.Other;
+
 public class barraVida {
 
     // Atributs
@@ -77,6 +79,31 @@ public class barraVida {
         } else if (currentLife >= a){
             h = '#';
         }
+    }
+
+    public boolean equals(Object obj){
+        boolean result = false;
+
+        if (obj == null){
+            result = false;
+
+        } else {
+            if (this == obj){
+                // son el mateix objecte
+                result = true;
+
+            } else {
+                if (obj instanceof barraVida other){
+                    // son la mateixa classe
+                    result = (this.name.equals(other.name) && this.currentLife == other.currentLife);
+                } else {
+                    // No son la mateixa classe
+                    result = false;
+                }
+                    
+            }
+        }
+        return result;
     }
     
 
